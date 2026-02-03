@@ -10,6 +10,7 @@
 #include <linux/seq_buf.h>
 #include <linux/seq_file.h>
 #include <linux/vmalloc.h>
+#include <linux/pgalloc_tag.h>
 
 #define ALLOCINFO_FILE_NAME		"allocinfo"
 #define MODULE_ALLOC_TAG_VMAP_SIZE	(100000UL * sizeof(struct alloc_tag))
@@ -167,6 +168,19 @@ size_t alloc_tag_top_users(struct codetag_bytes *tags, size_t count, bool can_sl
 
 	return nr;
 }
+
+/**
+ * get_page_alloc_tag - Retrieve the allocation tag for a given page
+ * @page: The page to query
+ *
+ * Returns the alloc_tag associated with the page, or NULL if not found.
+ * This helper is exported for modules to use without exposing internal details.
+ */
+struct alloc_tag *get_page_alloc_tag(struct page *page)
+{
+	return __pgalloc_tag_get(page);
+}
+EXPORT_SYMBOL_GPL(get_page_alloc_tag);
 
 void pgalloc_tag_split(struct folio *folio, int old_order, int new_order)
 {
