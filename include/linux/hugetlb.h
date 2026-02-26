@@ -1161,22 +1161,22 @@ static inline struct hstate *size_to_hstate(unsigned long size)
 
 static inline unsigned long huge_page_size(struct hstate *h)
 {
-	return PAGE_SIZE;
+	return __PAGE_SIZE;
 }
 
 static inline unsigned long huge_page_mask(struct hstate *h)
 {
-	return PAGE_MASK;
+	return __PAGE_MASK;
 }
 
 static inline unsigned long vma_kernel_pagesize(struct vm_area_struct *vma)
 {
-	return PAGE_SIZE;
+	return __PAGE_SIZE;
 }
 
 static inline unsigned long vma_mmu_pagesize(struct vm_area_struct *vma)
 {
-	return PAGE_SIZE;
+	return __PAGE_SIZE;
 }
 
 static inline unsigned int huge_page_order(struct hstate *h)
@@ -1186,7 +1186,7 @@ static inline unsigned int huge_page_order(struct hstate *h)
 
 static inline unsigned int huge_page_shift(struct hstate *h)
 {
-	return PAGE_SHIFT;
+	return __PAGE_SHIFT;
 }
 
 static inline bool hstate_is_gigantic(struct hstate *h)
