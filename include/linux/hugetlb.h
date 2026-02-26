@@ -1171,7 +1171,7 @@ static inline unsigned long huge_page_mask(struct hstate *h)
 
 static inline unsigned long vma_kernel_pagesize(struct vm_area_struct *vma)
 {
-	return PAGE_SIZE;
+	return __PAGE_SIZE;
 }
 
 static inline unsigned long vma_mmu_pagesize(struct vm_area_struct *vma)
